@@ -1,0 +1,78 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumbnail {
+  flex: none;
+  border-radius: 5px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--line-font, 14px);
+  font-weight: 500;
+  line-height: max(16px, 1.1em);
+  letter-spacing: 0.005em;
+}
+
+.variant {
+  display: block;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.price {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0 0 0 4px;
+  color: var(--brand);
+  font-size: var(--line-price-font, 14px);
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.005em;
+}
+
+.price s {
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.plan {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.planName {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #000;
+  font-size: var(--plan-font, 16px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.planName img {
+  width: auto;
+  height: var(--plan-icon, 24px);
+}
+
+.planName em {
+  color: var(--brand);
+  font-style: normal;
+}
+
+@container review (min-width: 880px) {
+  .price {
+    flex-direction: row;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,46 @@
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 65px;
+  height: 26px;
+  border-radius: 2px;
+  color: var(--ink-soft);
+  background: #fff;
+  box-shadow: inset 0 0 0 0.5px #ccc;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 10px;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+
+.chip img {
+  object-fit: contain;
+}
+
+.chip:hover {
+  box-shadow: inset 0 0 0 1px #aaa;
+}
+
+.chip:has(:checked) {
+  background: rgb(29 240 187 / 4%);
+  box-shadow: inset 0 0 0 0.5px var(--success), 0 0 0 0.5px var(--success);
+}
+
+.chip:has(:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

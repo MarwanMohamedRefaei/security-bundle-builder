@@ -1,0 +1,171 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--media-gap, 13px);
+  min-width: 0;
+  padding: 9px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.selected {
+  border-color: #8371e0;
+}
+
+.media {
+  position: relative;
+  display: grid;
+  flex: 0 0 101px;
+  align-self: stretch;
+  place-items: center;
+}
+
+.media img {
+  width: 101px;
+  height: 101px;
+  object-fit: contain;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: var(--body-width, none);
+}
+
+.name {
+  margin: 0 0 -2px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+}
+
+.description {
+  margin: 0;
+  color: rgb(31 31 31 / 75%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15.6px;
+  letter-spacing: 0.6px;
+  white-space: pre-line;
+}
+
+.description a {
+  color: #00e;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  color: #575757;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-align: right;
+}
+
+.price s {
+  color: #d8392b;
+}
+
+.planButton {
+  min-width: 80px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--brand);
+  border-radius: 4px;
+  color: var(--brand);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.planButton:hover {
+  color: #fff;
+  background: var(--brand);
+}
+
+/* Wide single-column builder: the design's five-across vertical cards. */
+@container builder (min-width: 1040px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 13px 9px;
+  }
+
+  .media {
+    flex: 0 0 150px;
+  }
+
+  .media img {
+    width: 100%;
+    height: 150px;
+  }
+
+  .body {
+    max-width: none;
+  }
+
+  .name {
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 18.2px;
+  }
+
+  .footer {
+    margin-top: auto;
+  }
+
+  .price {
+    flex-flow: row wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* Small phones */
+@container builder (max-width: 359px) {
+  .card {
+    gap: 10px;
+  }
+
+  .media,
+  .media img {
+    flex-basis: 76px;
+    width: 76px;
+  }
+}

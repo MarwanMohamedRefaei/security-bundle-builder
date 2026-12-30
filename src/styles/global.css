@@ -1,0 +1,67 @@
+/* Outfit stands in for Gilroy (commercial). size-adjust matches Gilroy's text widths. */
+@font-face {
+  font-family: 'Outfit Adjusted';
+  src: url('../assets/outfit.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 101%;
+}
+
+:root {
+  --brand: #4e2fd2;
+  --brand-dark: #3d22b0;
+  --success: #0aa288;
+  --panel: #edf4ff;
+  --ink: #0b0d10;
+  --ink-soft: #1f1f1f;
+  --ink-muted: #484848;
+  --ink-faint: #6f7882;
+
+  color: var(--ink);
+  background: #fff;
+  font-family: Gilroy, 'Outfit Adjusted', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

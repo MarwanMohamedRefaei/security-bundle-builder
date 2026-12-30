@@ -1,0 +1,60 @@
+.page {
+  max-width: 1244px;
+  margin: 0 auto;
+  padding: 49px 24px 64px;
+}
+
+/* Only the mobile design shows a page title. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 768px) 399px;
+  align-items: start;
+  justify-content: center;
+  gap: 29px;
+}
+
+.builder {
+  container: builder / inline-size;
+  display: grid;
+  gap: 13px;
+}
+
+@media (max-width: 1199px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+}
+
+@media (max-width: 699px) {
+  .page {
+    padding: 31px 0 0;
+  }
+
+  .title {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 20px 20px;
+    clip-path: none;
+    color: var(--ink-soft);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .columns,
+  .builder {
+    gap: 0;
+  }
+}

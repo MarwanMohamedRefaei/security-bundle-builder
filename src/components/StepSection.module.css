@@ -1,0 +1,182 @@
+.open {
+  padding-top: 15px;
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  padding: 0 15px;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.open .eyebrow {
+  font-size: 12px;
+  line-height: 12px;
+}
+
+.content {
+  border-block: 0.5px solid var(--ink-soft);
+}
+
+.open .content {
+  padding-bottom: 20px;
+  border-bottom: 0;
+}
+
+.heading {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 20px 15px;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  text-align: left;
+}
+
+.open .header {
+  padding-bottom: 15px;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 26px;
+  place-content: center;
+  min-width: 0;
+  height: 26px;
+}
+
+.icon img {
+  max-width: none;
+}
+
+.title {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+/* On desktop only the open step shows its count. */
+.step:not(.open) .count {
+  display: none;
+}
+
+.step:not(.open) .caret {
+  transform: rotate(180deg);
+}
+
+.products {
+  display: grid;
+  gap: 15px;
+  padding: 0 15px;
+}
+
+.next {
+  display: block;
+  max-width: calc(100% - 30px);
+  min-height: 39px;
+  margin: 15px auto 0;
+  padding: 5px 24px;
+  border: 1px solid var(--brand);
+  border-radius: 7px;
+  color: var(--brand);
+  background: transparent;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.next:hover {
+  color: #fff;
+  background: var(--brand);
+}
+
+/* Two across, with a leftover card centred on its own row. */
+@container builder (min-width: 700px) {
+  .products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .products > * {
+    flex: 0 0 calc(50% - 7.5px);
+  }
+}
+
+@container builder (min-width: 1040px) {
+  .products > * {
+    flex-basis: calc(20% - 12px);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    line-height: 12px;
+  }
+
+  .icon {
+    flex-basis: 30px;
+    height: 30px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 699px) {
+  .step:not(.open) {
+    padding-top: 5px;
+  }
+
+  .open {
+    border-radius: 0;
+  }
+
+  .open .eyebrow {
+    font-size: 10px;
+    line-height: 10px;
+  }
+
+  .step:not(.open) .count {
+    display: inline;
+  }
+
+  .icon {
+    flex-basis: 20px;
+    height: 20px;
+  }
+
+  .icon img {
+    height: 22px;
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
