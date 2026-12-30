@@ -1,12 +1,16 @@
+/* Global styles: font, design tokens, base elements and .visually-hidden.
+   Everything else is in the CSS module beside its component. */
+
 /* Outfit stands in for Gilroy (commercial). size-adjust matches Gilroy's text widths. */
 @font-face {
   font-family: 'Outfit Adjusted';
-  src: url('../assets/outfit.woff2') format('woff2');
+  src: url('../assets/fonts/outfit.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
   size-adjust: 101%;
 }
 
+/* Design tokens. --ink-* run from darkest to lightest. */
 :root {
   --brand: #4e2fd2;
   --brand-dark: #3d22b0;
@@ -48,6 +52,7 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Hidden on screen but still read by screen readers. */
 .visually-hidden {
   position: absolute;
   width: 1px;

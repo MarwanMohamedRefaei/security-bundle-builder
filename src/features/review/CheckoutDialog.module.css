@@ -1,3 +1,5 @@
+/* Placeholder checkout dialog. */
+
 .dialog {
   width: min(400px, calc(100vw - 40px));
   padding: 28px;

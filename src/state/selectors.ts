@@ -1,70 +1,18 @@
-import type { BundleState, Catalog, Category, Product, Variant } from '../data/types';
-
-/** Variant key for products that have no color options. */
-export const DEFAULT_VARIANT = 'default';
-const DEFAULT_MAX_QUANTITY = 99;
-
-export type BundleAction =
-  | { type: 'toggleStep'; stepId: string }
-  | { type: 'openStep'; stepId: string }
-  | { type: 'selectVariant'; productId: string; variantId: string }
-  | { type: 'setQuantity'; productId: string; variantId: string; quantity: number };
-
-export const variantIds = (product: Product) =>
-  product.variants?.map((v) => v.id) ?? [DEFAULT_VARIANT];
-
-export const maxQuantity = (product: Product) => product.maxQuantity ?? DEFAULT_MAX_QUANTITY;
-
-export function clampQuantity(product: Product, quantity: number) {
-  const min = product.required ? 1 : 0;
-  return Math.min(maxQuantity(product), Math.max(min, Math.trunc(quantity)));
-}
-
-export const getQuantity = (state: BundleState, productId: string, variantId: string) =>
-  state.quantities[productId]?.[variantId] ?? 0;
-
-/** The variant the card's stepper is bound to. */
-export const getActiveVariantId = (state: BundleState, product: Product) =>
-  state.activeVariants[product.id] ?? variantIds(product)[0] ?? DEFAULT_VARIANT;
-
-export const getProductQuantity = (state: BundleState, product: Product) =>
-  variantIds(product).reduce((sum, id) => sum + getQuantity(state, product.id, id), 0);
-
-export const createBundleReducer =
-  (catalog: Catalog) =>
-  (state: BundleState, action: BundleAction): BundleState => {
-    switch (action.type) {
-      case 'toggleStep':
-        return { ...state, openStepId: state.openStepId === action.stepId ? null : action.stepId };
-      case 'openStep':
-        return { ...state, openStepId: action.stepId };
-      case 'selectVariant':
-        return {
-          ...state,
-          activeVariants: { ...state.activeVariants, [action.productId]: action.variantId },
-        };
-      case 'setQuantity': {
-        const product = catalog.products.find((p) => p.id === action.productId);
-        if (!product || !variantIds(product).includes(action.variantId)) return state;
-        return {
-          ...state,
-          quantities: {
-            ...state.quantities,
-            [product.id]: {
-              ...state.quantities[product.id],
-              [action.variantId]: clampQuantity(product, action.quantity),
-            },
-          },
-        };
-      }
-    }
-  };
+/**
+ * Values derived from the state for display. Nothing here is stored, so counts,
+ * review lines and totals always agree with the quantities.
+ */
+import type { BundleState } from '@/types/bundle';
+import type { Catalog, Category, Product, Variant } from '@/types/catalog';
+import { DEFAULT_VARIANT, getProductQuantity, getQuantity, variantIds } from './quantities';
 
 /** Number of distinct products chosen in a step; colors of one product count once. */
 export const countSelected = (catalog: Catalog, state: BundleState, stepId: string) =>
   catalog.products.filter((p) => p.stepId === stepId && getProductQuantity(state, p) > 0).length;
 
+/** One row in the review panel. */
 export interface ReviewLine {
+  /** Unique per product and variant; used as the React key. */
   key: string;
   product: Product;
   variantId: string;
@@ -72,10 +20,12 @@ export interface ReviewLine {
   variantLabel?: string;
   image: string;
   quantity: number;
+  /** Line totals in cents: bundle unit price times quantity. */
   total: number;
   compareAtTotal?: number;
 }
 
+/** Prices use the bundle price where one is set, as the design does for the Pan v3. */
 function buildLine(
   product: Product,
   variant: Variant | undefined,
@@ -90,6 +40,7 @@ function buildLine(
     product,
     variantId,
     variantLabel: showLabel ? variant?.label : undefined,
+    // Prefer a full-size photo of the color; fall back to its swatch.
     image: variant?.image ?? (isFirstVariant ? product.image : variant?.swatch) ?? product.image,
     quantity,
     total: (product.bundlePrice ?? product.price) * quantity,
@@ -112,6 +63,7 @@ export function getReviewLines(catalog: Catalog, state: BundleState): ReviewLine
   });
 }
 
+/** Lines under their category headings, leaving out empty categories. */
 export function getReviewGroups(
   catalog: Catalog,
   lines: ReviewLine[],
@@ -127,6 +79,8 @@ export function getReviewGroups(
 /**
  * The design's totals include the first month of the plan and leave the waived
  * shipping fee out of the struck-through price, so both are done here too.
+ *
+ * All amounts are in cents.
  */
 export function getTotals(catalog: Catalog, lines: ReviewLine[]) {
   const total = lines.reduce((sum, l) => sum + l.total, catalog.shipping.price);

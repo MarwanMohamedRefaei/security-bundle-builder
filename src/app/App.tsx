@@ -1,11 +1,16 @@
 import { useMemo, useReducer, useRef } from 'react';
+import { StepSection } from '@/features/builder/StepSection';
+import { ReviewPanel } from '@/features/review/ReviewPanel';
+import { createBundleReducer } from '@/state/reducer';
+import { countSelected } from '@/state/selectors';
+import { loadSystem, saveSystem } from '@/state/storage';
+import type { Catalog } from '@/types/catalog';
 import styles from './App.module.css';
-import { ReviewPanel } from './components/ReviewPanel';
-import { StepSection } from './components/StepSection';
-import type { Catalog } from './data/types';
-import { countSelected, createBundleReducer } from './state/bundle';
-import { loadSystem, saveSystem } from './state/storage';
 
+/**
+ * The page: builder steps beside the review panel. Owns the bundle state and
+ * passes it down, starting from the saved system if there is one.
+ */
 export function App({ catalog }: { catalog: Catalog }) {
   const reducer = useMemo(() => createBundleReducer(catalog), [catalog]);
   const [state, dispatch] = useReducer(
@@ -15,6 +20,7 @@ export function App({ catalog }: { catalog: Catalog }) {
   );
   const reviewRef = useRef<HTMLElement>(null);
 
+  /** Where the last step's Next button leads. */
   const goToReview = () => {
     reviewRef.current?.focus({ preventScroll: true });
     reviewRef.current?.scrollIntoView({ block: 'start' });

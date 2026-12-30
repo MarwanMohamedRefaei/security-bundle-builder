@@ -1,3 +1,6 @@
+/* Review panel. The sidebar layout is the default; a wide panel puts items and
+   totals side by side. */
+
 .panel {
   container: review / inline-size;
   padding-top: 15px;

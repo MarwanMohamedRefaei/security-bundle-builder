@@ -1,33 +1,16 @@
-import { formatPrice } from '../lib/format';
-import { maxQuantity, type ReviewLine } from '../state/bundle';
-import { QuantityStepper } from './QuantityStepper';
+import { QuantityStepper } from '@/components/QuantityStepper/QuantityStepper';
+import { maxQuantity } from '@/state/quantities';
+import type { ReviewLine } from '@/state/selectors';
+import { LinePrice } from './LinePrice';
 import styles from './ReviewLineItem.module.css';
-
-interface LinePriceProps {
-  total: number;
-  compareAtTotal?: number;
-  suffix?: string;
-}
-
-export function LinePrice({ total, compareAtTotal, suffix }: LinePriceProps) {
-  return (
-    <p className={styles.price}>
-      {compareAtTotal !== undefined && (
-        <s>
-          <span className="visually-hidden">Was </span>
-          {formatPrice(compareAtTotal, suffix)}
-        </s>
-      )}
-      <span>{formatPrice(total, suffix)}</span>
-    </p>
-  );
-}
 
 interface Props {
   line: ReviewLine;
+  /** Not called for plans, which have no stepper here. */
   onQuantityChange: (quantity: number) => void;
 }
 
+/** One row of the review panel. Plans show a logo and price; everything else has a stepper. */
 export function ReviewLineItem({ line, onQuantityChange }: Props) {
   const { product, variantLabel, quantity } = line;
   const price = (

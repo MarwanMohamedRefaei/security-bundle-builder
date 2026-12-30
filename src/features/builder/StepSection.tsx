@@ -1,16 +1,20 @@
 import { type Dispatch, useEffect, useRef } from 'react';
-import type { BundleState, Product, Step } from '../data/types';
-import type { BundleAction } from '../state/bundle';
-import { CaretIcon } from './Icons';
+import { CaretIcon } from '@/components/Icons';
+import type { BundleAction } from '@/state/reducer';
+import type { BundleState } from '@/types/bundle';
+import type { Product, Step } from '@/types/catalog';
 import { ProductCard } from './ProductCard';
 import styles from './StepSection.module.css';
 
 interface Props {
   step: Step;
+  /** Position in the "Step X of Y" line, starting at 1. */
   number: number;
   totalSteps: number;
+  /** Undefined for the last step. */
   nextStep?: Step;
   products: Product[];
+  /** Distinct products chosen in this step. */
   selectedCount: number;
   isOpen: boolean;
   state: BundleState;
@@ -19,6 +23,7 @@ interface Props {
   onFinish: () => void;
 }
 
+/** One accordion step: a header that expands it, its product cards and a Next button. */
 export function StepSection({
   step,
   number,

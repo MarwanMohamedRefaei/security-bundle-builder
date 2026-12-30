@@ -1,3 +1,5 @@
+/* Quantity stepper. `card` and `review` are the two looks in the design. */
+
 .stepper {
   position: relative;
   display: flex;

@@ -1,3 +1,5 @@
+/* Page layout: two columns from 1200px, stacked below that, full-bleed below 700px. */
+
 .page {
   max-width: 1244px;
   margin: 0 auto;

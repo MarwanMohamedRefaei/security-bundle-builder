@@ -1,8 +1,8 @@
 import type { Ref } from 'react';
-import { formatMoney } from '../lib/format';
+import { formatMoney } from '@/lib/format';
 import styles from './CheckoutDialog.module.css';
 
-/** Stand-in for a real checkout, which this prototype does not have. */
+/** Stand-in for a real checkout, which this prototype does not have. Open it with `showModal()`. */
 export function CheckoutDialog({ ref, total }: { ref: Ref<HTMLDialogElement>; total: number }) {
   return (
     <dialog ref={ref} className={styles.dialog} aria-labelledby="checkout-title">

@@ -1,10 +1,16 @@
-import type { BundleState, Catalog } from '../data/types';
-import { clampQuantity, variantIds } from './bundle';
+/**
+ * Persistence for "Save my system for later", using localStorage.
+ */
+import type { BundleState } from '@/types/bundle';
+import type { Catalog } from '@/types/catalog';
+import { clampQuantity, variantIds } from './quantities';
 
 const STORAGE_KEY = 'bundle-builder:system';
+/** Increase when BundleState changes shape; older saves are then ignored. */
 const VERSION = 1;
 
 type Dict = Record<string, unknown>;
+/** Treats anything that is not a plain object as empty. */
 const asDict = (value: unknown): Dict =>
   typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Dict) : {};
 
@@ -33,7 +39,7 @@ function sanitize(catalog: Catalog, raw: Dict): BundleState {
   return { openStepId, activeVariants, quantities };
 }
 
-/** Returns false when the browser refuses to store data. */
+/** Saves the current configuration, replacing any earlier one. Returns false when the browser refuses to store data. */
 export function saveSystem(state: BundleState): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, state }));
@@ -43,6 +49,7 @@ export function saveSystem(state: BundleState): boolean {
   }
 }
 
+/** Returns the saved configuration, or null if there is none or it is unreadable. */
 export function loadSystem(catalog: Catalog): BundleState | null {
   try {
     const saved = asDict(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'));

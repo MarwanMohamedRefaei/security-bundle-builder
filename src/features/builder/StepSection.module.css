@@ -1,3 +1,6 @@
+/* Accordion step. Card columns follow the width of the builder (container queries),
+   not the screen, because the builder is narrower when the review panel is beside it. */
+
 .open {
   padding-top: 15px;
   border-radius: 10px;

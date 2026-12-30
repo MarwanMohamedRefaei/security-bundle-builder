@@ -1,15 +1,16 @@
 import type { CSSProperties, Dispatch } from 'react';
-import type { BundleState, Product } from '../data/types';
-import { formatPrice } from '../lib/format';
+import { QuantityStepper } from '@/components/QuantityStepper/QuantityStepper';
+import { formatPrice } from '@/lib/format';
 import {
-  type BundleAction,
   getActiveVariantId,
   getProductQuantity,
   getQuantity,
   maxQuantity,
-} from '../state/bundle';
+} from '@/state/quantities';
+import type { BundleAction } from '@/state/reducer';
+import type { BundleState } from '@/types/bundle';
+import type { Product } from '@/types/catalog';
 import styles from './ProductCard.module.css';
-import { QuantityStepper } from './QuantityStepper';
 import { VariantSelector } from './VariantSelector';
 
 interface Props {
@@ -18,6 +19,11 @@ interface Props {
   dispatch: Dispatch<BundleAction>;
 }
 
+/**
+ * A product in the builder. The stepper edits whichever color is active, while
+ * the selected border shows if any color has been added. Badge, colors and
+ * compare-at price appear only when the catalog provides them.
+ */
 export function ProductCard({ product, state, dispatch }: Props) {
   const variantId = getActiveVariantId(state, product);
   const variant = product.variants?.find((v) => v.id === variantId);
@@ -26,6 +32,7 @@ export function ProductCard({ product, state, dispatch }: Props) {
   const setQuantity = (next: number) =>
     dispatch({ type: 'setQuantity', productId: product.id, variantId, quantity: next });
 
+  // Passed as custom properties so container queries can still override them.
   const layout = {
     '--media-gap': product.layout?.mediaGap && `${product.layout.mediaGap}px`,
     '--body-width': product.layout?.bodyWidth && `${product.layout.bodyWidth}px`,

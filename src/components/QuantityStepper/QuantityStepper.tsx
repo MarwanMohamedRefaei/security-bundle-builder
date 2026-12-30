@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { MinusIcon, PlusIcon } from './Icons';
+import { MinusIcon, PlusIcon } from '@/components/Icons';
 import styles from './QuantityStepper.module.css';
 
 interface Props {
@@ -11,10 +11,13 @@ interface Props {
   locked?: boolean;
   /** Shown on hover, focus or tap when locked. */
   lockedReason?: string;
+  /** `card` for product cards, `review` for the review panel. */
   appearance: 'card' | 'review';
+  /** Receives the new quantity. */
   onChange: (quantity: number) => void;
 }
 
+/** Minus and plus buttons around a count. Holds no state: the count comes from the bundle. */
 export function QuantityStepper({
   label,
   quantity,

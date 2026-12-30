@@ -1,12 +1,16 @@
 import { type Dispatch, type Ref, useEffect, useRef, useState } from 'react';
-import type { BundleState, Catalog } from '../data/types';
-import { formatMoney } from '../lib/format';
-import { type BundleAction, getReviewGroups, getReviewLines, getTotals } from '../state/bundle';
+import { formatMoney } from '@/lib/format';
+import type { BundleAction } from '@/state/reducer';
+import { getReviewGroups, getReviewLines, getTotals } from '@/state/selectors';
+import type { BundleState } from '@/types/bundle';
+import type { Catalog } from '@/types/catalog';
 import { CheckoutDialog } from './CheckoutDialog';
-import { LinePrice, ReviewLineItem } from './ReviewLineItem';
+import { LinePrice } from './LinePrice';
+import { ReviewLineItem } from './ReviewLineItem';
 import styles from './ReviewPanel.module.css';
 
 interface Props {
+  /** Lets the page scroll and move focus here. */
   ref?: Ref<HTMLElement>;
   catalog: Catalog;
   state: BundleState;
@@ -17,12 +21,14 @@ interface Props {
 
 type SaveStatus = 'idle' | 'saved' | 'failed';
 
+/** Text of the save link, which doubles as its confirmation. */
 const SAVE_LABEL: Record<SaveStatus, string> = {
   idle: 'Save my system for later',
   saved: 'Your system is saved',
   failed: 'Couldn’t save. Check your browser’s storage settings.',
 };
 
+/** "Your security system": chosen items by category, then totals, checkout and save. */
 export function ReviewPanel({ ref, catalog, state, dispatch, onSave }: Props) {
   const lines = getReviewLines(catalog, state);
   const groups = getReviewGroups(catalog, lines);

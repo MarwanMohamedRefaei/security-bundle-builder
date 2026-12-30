@@ -17,12 +17,32 @@ npm run preview  # serve the build
 npm test         # integration tests
 ```
 
-## How it is organised
+## Project structure
 
-- `src/data/catalog.json`: steps, categories, products, shipping, financing and the initial state. Everything on the page is rendered from it. Prices are in cents.
-- `src/state/bundle.ts`: the reducer, plus the functions that derive review lines, step counts and totals. Only quantities, chosen colors and the open step are stored, so the cards and the review panel cannot drift apart.
-- `src/state/storage.ts`: saves to and restores from `localStorage`. Saved data is versioned and checked against the catalog, so stale or corrupt data cannot break the page.
-- `src/components`: UI, with a CSS module per component.
+```
+public/              Product images and multi-color icons
+src/
+  main.tsx           Entry point
+  app/               Page layout, state ownership and integration tests
+  features/
+    builder/         Accordion steps, product cards and color chips
+    review/          Review panel, its rows and the checkout dialog
+  components/        UI shared by both features
+  state/             All bundle logic, with no React in it
+    quantities.ts    Rules for reading and limiting quantities
+    reducer.ts       Actions and state transitions
+    selectors.ts     Step counts, review lines and totals
+    storage.ts       Save and restore through localStorage
+  data/              catalog.json and its typed export
+  types/             Catalog and bundle types
+  lib/               Formatting helpers
+  styles/            Design tokens and global styles
+  assets/fonts/      Bundled font and its license
+```
+
+`features` may import from `components`, `state`, `lib` and `types`, but not from each other. `@/` is an alias for `src/`.
+
+Everything on the page is rendered from `src/data/catalog.json`; its fields are documented in `src/types/catalog.ts`. Only quantities, chosen colors and the open step are stored, so the cards and the review panel cannot drift apart. Saved data is versioned and checked against the catalog, so stale or corrupt data cannot break the page.
 
 ## Decisions
 

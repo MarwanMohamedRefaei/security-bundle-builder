@@ -1,7 +1,8 @@
-import type { Variant } from '../data/types';
+import type { Variant } from '@/types/catalog';
 import styles from './VariantSelector.module.css';
 
 interface Props {
+  /** Keeps each product's radio group separate. */
   productId: string;
   productName: string;
   variants: Variant[];
@@ -10,6 +11,7 @@ interface Props {
   onSelect: (variantId: string) => void;
 }
 
+/** Color chips, built on native radio buttons so arrow keys and screen readers work. */
 export function VariantSelector({ productId, productName, variants, selectedId, onSelect }: Props) {
   return (
     <fieldset className={styles.selector}>

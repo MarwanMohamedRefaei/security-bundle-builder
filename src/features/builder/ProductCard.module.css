@@ -1,3 +1,6 @@
+/* Product card: image beside text by default, image on top in the wide layout.
+   --media-gap and --body-width come from the product's `layout` in the catalog. */
+
 .card {
   display: flex;
   align-items: center;

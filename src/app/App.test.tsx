@@ -1,19 +1,28 @@
+/**
+ * Integration tests. They drive the whole page as a shopper would and check
+ * what is on screen, so internals can change without breaking them.
+ */
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { catalog } from '@/data/catalog';
 import { App } from './App';
-import { catalog } from './data/catalog';
 
+/** The review panel. */
 const review = () => screen.getByRole('region', { name: 'Your security system' });
+/** A product card in the builder. */
 const card = (name: string) => screen.getByRole('article', { name });
+/** The number shown by the stepper with this label, within a card or the review panel. */
 const quantity = (scope: HTMLElement, label: string) =>
   within(within(scope).getByRole('group', { name: `Quantity of ${label}` })).getByRole('status')
     .textContent;
+/** Clicks a button by its accessible name, within a card or the review panel. */
 const click = (scope: HTMLElement, name: string) =>
   userEvent.click(within(scope).getByRole('button', { name }));
 
 beforeEach(() => {
   localStorage.clear();
+  // jsdom does not implement scrolling.
   Element.prototype.scrollIntoView = vi.fn();
   render(<App catalog={catalog} />);
 });
