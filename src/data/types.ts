@@ -30,6 +30,8 @@ export interface Product {
   variants?: Variant[];
   /** Always in the bundle; its quantity cannot be changed. */
   required?: boolean;
+  /** Tells the shopper why the quantity is fixed. */
+  requiredReason?: string;
   maxQuantity?: number;
   /** Per-card spacing from the design, in px. */
   layout?: { mediaGap?: number; bodyWidth?: number };

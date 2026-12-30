@@ -53,10 +53,17 @@ test('keeps card and review steppers in sync and updates the total', async () =>
   expect(review().textContent).toContain('$229.89');
 });
 
-test('does not allow the required hub to be changed', () => {
+test('explains why the required hub cannot be changed', async () => {
   const name = /one Wyze Sense Hub \(Required\)/;
-  for (const button of within(review()).getAllByRole('button', { name }))
-    expect(button).toHaveProperty('disabled', true);
+  const buttons = within(review()).getAllByRole('button', { name });
+  expect(buttons).toHaveLength(2);
+  for (const button of buttons) {
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    const reason = document.getElementById(button.getAttribute('aria-describedby')!);
+    expect(reason?.textContent).toContain('Your sensors need the hub');
+    await userEvent.click(button);
+    expect(quantity(review(), 'Wyze Sense Hub (Required)')).toBe('1');
+  }
 });
 
 test('the next button opens the following step', async () => {

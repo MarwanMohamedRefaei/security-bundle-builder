@@ -70,6 +70,7 @@ export function ReviewLineItem({ line, onQuantityChange }: Props) {
         quantity={quantity}
         max={maxQuantity(product)}
         locked={product.required}
+        lockedReason={product.requiredReason}
         onChange={onQuantityChange}
       />
       {price}

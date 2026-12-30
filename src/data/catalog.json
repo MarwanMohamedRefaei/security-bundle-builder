@@ -138,6 +138,7 @@
       "price": 0,
       "compareAtPrice": 2992,
       "required": true,
+      "requiredReason": "Your sensors need the hub to work, so one is included free with every system.",
       "maxQuantity": 1
     },
     {

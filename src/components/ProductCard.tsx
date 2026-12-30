@@ -82,6 +82,7 @@ export function ProductCard({ product, state, dispatch }: Props) {
               quantity={quantity}
               max={maxQuantity(product)}
               locked={product.required}
+              lockedReason={product.requiredReason}
               onChange={setQuantity}
             />
           )}

@@ -1,4 +1,5 @@
 .stepper {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -67,8 +68,41 @@
   box-shadow: inset 0 0 0 2px #e6ebf0;
 }
 
-.locked .button:disabled {
+.stepper.locked .button[aria-disabled] {
+  cursor: not-allowed;
   color: #575757;
   background: #f1f1f2;
   box-shadow: inset 0 0 0 1px #ced6de;
+}
+
+.reason {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 1;
+  visibility: hidden;
+  width: 190px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+
+/* The review stepper sits near the right edge, so its tooltip opens leftwards. */
+.review .reason {
+  right: 0;
+  left: auto;
+}
+
+.locked:hover .reason,
+.locked:focus-within .reason {
+  visibility: visible;
+  opacity: 1;
 }
