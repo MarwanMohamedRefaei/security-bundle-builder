@@ -36,9 +36,16 @@ export function ProductCard({
   const setQuantity = (next: number) => onQuantityChange(variantId, next);
 
   // Passed as custom properties so container queries can still override them.
+  const stacked = product.layout?.stacked;
   const layout = {
     '--media-gap': product.layout?.mediaGap && `${product.layout.mediaGap}px`,
     '--body-width': product.layout?.bodyWidth && `${product.layout.bodyWidth}px`,
+    '--stacked-media': stacked?.mediaHeight,
+    '--stacked-image': stacked?.imageSize,
+    '--stacked-x': stacked?.offsetX,
+    '--stacked-y': stacked?.offsetY,
+    '--stacked-name': stacked?.smallText && 16,
+    '--stacked-text': stacked?.smallText && 12,
   } as CSSProperties;
 
   return (

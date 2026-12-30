@@ -1,15 +1,44 @@
 {
   "steps": [
-    { "id": "cameras", "title": "Choose your cameras", "icon": "/icons/cameras.svg" },
-    { "id": "plan", "title": "Choose your plan", "icon": "/icons/plan.svg" },
-    { "id": "sensors", "title": "Choose your sensors", "icon": "/icons/sensors.svg" },
-    { "id": "protection", "title": "Add extra protection", "icon": "/icons/protection.svg" }
+    {
+      "id": "cameras",
+      "title": "Choose your cameras",
+      "icon": "/icons/cameras.svg"
+    },
+    {
+      "id": "plan",
+      "title": "Choose your plan",
+      "icon": "/icons/plan.svg"
+    },
+    {
+      "id": "sensors",
+      "title": "Choose your sensors",
+      "icon": "/icons/sensors.svg"
+    },
+    {
+      "id": "protection",
+      "title": "Add extra protection",
+      "icon": "/icons/protection.svg"
+    }
   ],
   "categories": [
-    { "id": "cameras", "title": "Cameras" },
-    { "id": "sensors", "title": "Sensors" },
-    { "id": "accessories", "title": "Accessories" },
-    { "id": "plan", "title": "Plan", "titleCompact": "Home monitoring plan" }
+    {
+      "id": "cameras",
+      "title": "Cameras"
+    },
+    {
+      "id": "sensors",
+      "title": "Sensors"
+    },
+    {
+      "id": "accessories",
+      "title": "Accessories"
+    },
+    {
+      "id": "plan",
+      "title": "Plan",
+      "titleCompact": "Home monitoring plan"
+    }
   ],
   "products": [
     {
@@ -24,11 +53,29 @@
       "price": 2798,
       "compareAtPrice": 3598,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/cam-v4-white-swatch.webp" },
-        { "id": "grey", "label": "Grey", "swatch": "/images/cam-v4-grey-swatch.webp" },
-        { "id": "black", "label": "Black", "swatch": "/images/cam-v4-black-swatch.webp" }
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/cam-v4-white-swatch.webp"
+        },
+        {
+          "id": "grey",
+          "label": "Grey",
+          "swatch": "/images/cam-v4-grey-swatch.webp"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "swatch": "/images/cam-v4-black-swatch.webp"
+        }
       ],
-      "layout": { "mediaGap": 19 }
+      "layout": {
+        "mediaGap": 19,
+        "stacked": {
+          "mediaHeight": 117,
+          "imageSize": 132
+        }
+      }
     },
     {
       "id": "cam-pan-v3",
@@ -44,10 +91,27 @@
       "bundlePrice": 2399,
       "bundleCompareAtPrice": 2899,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/cam-pan-v3-white-swatch.webp" },
-        { "id": "black", "label": "Black", "swatch": "/images/cam-pan-v3-black-swatch.webp" }
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/cam-pan-v3-white-swatch.webp"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "swatch": "/images/cam-pan-v3-black-swatch.webp"
+        }
       ],
-      "layout": { "mediaGap": 19, "bodyWidth": 205 }
+      "layout": {
+        "mediaGap": 19,
+        "bodyWidth": 205,
+        "stacked": {
+          "mediaHeight": 146,
+          "imageSize": 143,
+          "offsetX": 34,
+          "offsetY": 12
+        }
+      }
     },
     {
       "id": "cam-floodlight-v2",
@@ -73,7 +137,16 @@
           "image": "/images/cam-floodlight-v2-black.webp"
         }
       ],
-      "layout": { "bodyWidth": 205 }
+      "layout": {
+        "bodyWidth": 205,
+        "stacked": {
+          "mediaHeight": 152,
+          "imageSize": 166,
+          "offsetX": 29,
+          "offsetY": -5,
+          "smallText": true
+        }
+      }
     },
     {
       "id": "duo-cam-doorbell",
@@ -84,7 +157,13 @@
       "learnMoreUrl": "https://www.wyze.com/",
       "image": "/images/duo-cam-doorbell.webp",
       "price": 6998,
-      "layout": { "bodyWidth": 205 }
+      "layout": {
+        "bodyWidth": 205,
+        "stacked": {
+          "mediaHeight": 152,
+          "imageSize": 152
+        }
+      }
     },
     {
       "id": "battery-cam-pro",
@@ -96,7 +175,11 @@
       "image": "/images/battery-cam-pro.webp",
       "price": 8998,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/battery-cam-pro.webp" },
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/battery-cam-pro.webp"
+        },
         {
           "id": "black",
           "label": "Black",
@@ -104,7 +187,13 @@
           "image": "/images/battery-cam-pro-black.webp"
         }
       ],
-      "layout": { "bodyWidth": 205 }
+      "layout": {
+        "bodyWidth": 205,
+        "stacked": {
+          "mediaHeight": 101,
+          "imageSize": 101
+        }
+      }
     },
     {
       "id": "cam-unlimited",
@@ -162,7 +251,9 @@
     "price": 0,
     "compareAtPrice": 599
   },
-  "financing": { "monthlyFactor": 0.10213 },
+  "financing": {
+    "monthlyFactor": 0.10213
+  },
   "guarantee": {
     "image": "/images/satisfaction-badge.webp",
     "alt": "100% Wyze satisfaction guarantee. Try worry-free for 30 days.",
@@ -171,14 +262,29 @@
   },
   "initialState": {
     "openStepId": "cameras",
-    "activeVariants": { "cam-v4": "white", "cam-pan-v3": "white" },
+    "activeVariants": {
+      "cam-v4": "white",
+      "cam-pan-v3": "white"
+    },
     "quantities": {
-      "cam-v4": { "white": 1 },
-      "cam-pan-v3": { "white": 2 },
-      "cam-unlimited": { "default": 1 },
-      "sense-motion-sensor": { "default": 2 },
-      "sense-hub": { "default": 1 },
-      "microsd-256gb": { "default": 2 }
+      "cam-v4": {
+        "white": 1
+      },
+      "cam-pan-v3": {
+        "white": 2
+      },
+      "cam-unlimited": {
+        "default": 1
+      },
+      "sense-motion-sensor": {
+        "default": 2
+      },
+      "sense-hub": {
+        "default": 1
+      },
+      "microsd-256gb": {
+        "default": 2
+      }
     }
   }
 }

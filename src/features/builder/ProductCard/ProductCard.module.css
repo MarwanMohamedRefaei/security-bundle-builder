@@ -50,7 +50,6 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  max-width: var(--body-width, none);
 }
 
 .name {
@@ -119,44 +118,68 @@
   background: var(--brand);
 }
 
-/* Wide single-column builder: the design's five-across vertical cards. */
+/* Beside the review panel, text wraps at the width set in the design. */
+@container builder (min-width: 700px) and (max-width: 800px) {
+  .body {
+    max-width: var(--body-width, none);
+  }
+}
+
+/* Wide single-column builder: the design's five-across vertical cards. That frame
+   is 1213px wide, so --u (one design px) scales everything down with the builder. */
 @container builder (min-width: 1040px) {
   .card {
+    --u: min(1px, 100cqi / 1213);
+
     flex-direction: column;
     align-items: stretch;
-    padding: 13px 9px;
+    justify-content: center;
   }
 
   .media {
-    flex: 0 0 150px;
+    flex: 0 0 calc(var(--stacked-media, 120) * var(--u));
+    /* The image may be larger than its box; do not let it stretch the card. */
+    grid-template-rows: 100%;
+    min-height: 0;
   }
 
   .media img {
-    width: 100%;
-    height: 150px;
+    width: calc(var(--stacked-image, 120) * var(--u));
+    height: calc(var(--stacked-image, 120) * var(--u));
+    /* Some photos have a white background, which would cover the rounded corner. */
+    mix-blend-mode: multiply;
+    transform: translate(
+      calc(var(--stacked-x, 0) * var(--u)),
+      calc(var(--stacked-y, 0) * var(--u))
+    );
+  }
+
+  .badge {
+    z-index: 1;
   }
 
   .body {
-    max-width: none;
+    flex: none;
   }
 
   .name {
-    font-size: 18px;
-    line-height: 18px;
+    font-size: calc(var(--stacked-name, 18) * var(--u));
+    line-height: 1;
   }
 
   .description {
-    font-size: 14px;
-    line-height: 18.2px;
+    font-size: max(11.5px, calc(var(--stacked-text, 14) * var(--u)));
+    line-height: 1.3;
   }
 
   .footer {
-    margin-top: auto;
+    gap: 4px;
   }
 
   .price {
-    flex-flow: row wrap;
-    justify-content: flex-end;
+    flex: none;
+    flex-direction: row;
+    font-size: calc(16 * var(--u));
   }
 }
 

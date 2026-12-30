@@ -211,6 +211,11 @@
 
 /* Full-width panel below the builder: items on the left, totals on the right. */
 @container review (min-width: 880px) {
+  /* The wide design has no "Review" label. */
+  .eyebrow {
+    display: none;
+  }
+
   .layout {
     --line-font: 18px;
     --line-price-font: 16px;

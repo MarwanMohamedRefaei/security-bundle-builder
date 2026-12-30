@@ -49,7 +49,18 @@ export interface Product {
   /** Defaults to DEFAULT_MAX_QUANTITY in `state/quantities.ts`. */
   maxQuantity?: number;
   /** Per-card spacing from the design, in px. */
-  layout?: { mediaGap?: number; bodyWidth?: number };
+  layout?: { mediaGap?: number; bodyWidth?: number; stacked?: StackedLayout };
+}
+
+/** Image placement on the wide layout's vertical cards, in px at the design's full width. */
+export interface StackedLayout {
+  mediaHeight: number;
+  imageSize: number;
+  /** Moves the image off center, e.g. to clear the badge. */
+  offsetX?: number;
+  offsetY?: number;
+  /** Uses the smaller of the design's two text sizes. */
+  smallText?: boolean;
 }
 
 /** One section of the builder accordion. */
