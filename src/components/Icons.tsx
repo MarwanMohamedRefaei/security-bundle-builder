@@ -18,7 +18,14 @@ export const PlusIcon = () => (
 
 /** Points up; rotate it with CSS to point down. */
 export const CaretIcon = ({ className }: { className?: string }) => (
-  <svg className={className} width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+  <svg
+    className={className}
+    width="12"
+    height="12"
+    viewBox="0 0 12 12"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M5.593 2.57a.5.5 0 0 1 .814 0l4.028 5.64a.5.5 0 0 1-.407.79H1.972a.5.5 0 0 1-.407-.79l4.028-5.64Z" />
   </svg>
 );

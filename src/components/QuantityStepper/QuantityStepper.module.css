@@ -43,7 +43,9 @@
   border-radius: 4px;
   color: #525963;
   background: #f0f4f7;
-  transition: background-color 120ms, color 120ms;
+  transition:
+    background-color 120ms,
+    color 120ms;
 }
 
 /* Larger touch target than the 20px button in the design. */

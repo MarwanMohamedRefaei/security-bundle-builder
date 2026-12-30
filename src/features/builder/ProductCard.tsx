@@ -1,12 +1,7 @@
 import type { CSSProperties } from 'react';
 import { QuantityStepper } from '@/components/QuantityStepper/QuantityStepper';
 import { formatPrice } from '@/lib/format';
-import {
-  getQuantity,
-  getTotalQuantity,
-  maxQuantity,
-  resolveVariantId,
-} from '@/state/quantities';
+import { getQuantity, getTotalQuantity, maxQuantity, resolveVariantId } from '@/state/quantities';
 import type { VariantQuantities } from '@/types/bundle';
 import type { Product } from '@/types/catalog';
 import styles from './ProductCard.module.css';

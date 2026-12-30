@@ -1,0 +1,4 @@
+# Same line endings on every platform, so format checks agree.
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary

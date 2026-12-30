@@ -61,7 +61,11 @@
       "price": 6998,
       "compareAtPrice": 8998,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/cam-floodlight-v2-white-swatch.webp" },
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/cam-floodlight-v2-white-swatch.webp"
+        },
         {
           "id": "black",
           "label": "Black",
@@ -152,7 +156,12 @@
       "price": 2098
     }
   ],
-  "shipping": { "label": "Fast Shipping", "icon": "/icons/delivery.svg", "price": 0, "compareAtPrice": 599 },
+  "shipping": {
+    "label": "Fast Shipping",
+    "icon": "/icons/delivery.svg",
+    "price": 0,
+    "compareAtPrice": 599
+  },
   "financing": { "monthlyFactor": 0.10213 },
   "guarantee": {
     "image": "/images/satisfaction-badge.webp",

@@ -105,7 +105,10 @@ test('ignores corrupt or outdated saved data', () => {
   for (const stored of [
     '{oops',
     'null',
-    JSON.stringify({ version: 1, state: { quantities: { gone: { x: 3 }, 'cam-v4': { white: -4, black: 'a' } } } }),
+    JSON.stringify({
+      version: 1,
+      state: { quantities: { gone: { x: 3 }, 'cam-v4': { white: -4, black: 'a' } } },
+    }),
   ]) {
     cleanup();
     localStorage.setItem('bundle-builder:system', stored);

@@ -14,11 +14,7 @@ import styles from './App.module.css';
  */
 export function App({ catalog }: { catalog: Catalog }) {
   const reducer = useMemo(() => createBundleReducer(catalog), [catalog]);
-  const [state, dispatch] = useReducer(
-    reducer,
-    catalog,
-    (c) => loadSystem(c) ?? c.initialState,
-  );
+  const [state, dispatch] = useReducer(reducer, catalog, (c) => loadSystem(c) ?? c.initialState);
   const reviewRef = useRef<HTMLElement>(null);
 
   /** Where the last step's Next button leads. */
