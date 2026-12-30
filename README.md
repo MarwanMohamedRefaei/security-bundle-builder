@@ -14,7 +14,9 @@ npm run dev      # http://localhost:5173
 ```sh
 npm run build    # type-check and production build
 npm run preview  # serve the build
-npm test         # integration tests
+npm test         # unit and integration tests
+npm run lint     # ESLint
+npm run format   # Prettier
 ```
 
 ## Project structure
@@ -43,6 +45,10 @@ src/
 `features` may import from `components`, `state`, `lib` and `types`, but not from each other. `@/` is an alias for `src/`.
 
 Everything on the page is rendered from `src/data/catalog.json`; its fields are documented in `src/types/catalog.ts`. Only quantities, chosen colors and the open step are stored, so the cards and the review panel cannot drift apart. Saved data is versioned and checked against the catalog, so stale or corrupt data cannot break the page.
+
+## Checks
+
+GitHub Actions runs formatting, lint, tests and the build on every push. Unit tests cover the logic in `src/state` and the contents of `catalog.json`; the tests in `src/app` use the whole page as a shopper would. TypeScript 6 and ESLint 9 are the newest versions the lint plugins support.
 
 ## Decisions
 
