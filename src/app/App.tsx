@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useRef } from 'react';
+import { ProductCard } from '@/features/builder/ProductCard';
 import { StepSection } from '@/features/builder/StepSection';
 import { ReviewPanel } from '@/features/review/ReviewPanel';
 import { createBundleReducer } from '@/state/reducer';
@@ -31,21 +32,46 @@ export function App({ catalog }: { catalog: Catalog }) {
       <h1 className={styles.title}>Let’s get started!</h1>
       <div className={styles.columns}>
         <div className={styles.builder}>
-          {catalog.steps.map((step, index) => (
-            <StepSection
-              key={step.id}
-              step={step}
-              number={index + 1}
-              totalSteps={catalog.steps.length}
-              nextStep={catalog.steps[index + 1]}
-              products={catalog.products.filter((p) => p.stepId === step.id)}
-              selectedCount={countSelected(catalog, state, step.id)}
-              isOpen={state.openStepId === step.id}
-              state={state}
-              dispatch={dispatch}
-              onFinish={goToReview}
-            />
-          ))}
+          {catalog.steps.map((step, index) => {
+            const nextStep = catalog.steps[index + 1];
+            return (
+              <StepSection
+                key={step.id}
+                step={step}
+                number={index + 1}
+                totalSteps={catalog.steps.length}
+                nextTitle={nextStep?.title ?? 'Review your system'}
+                selectedCount={countSelected(catalog, state, step.id)}
+                isOpen={state.openStepId === step.id}
+                onToggle={() => dispatch({ type: 'toggleStep', stepId: step.id })}
+                onNext={() =>
+                  nextStep ? dispatch({ type: 'openStep', stepId: nextStep.id }) : goToReview()
+                }
+              >
+                {catalog.products
+                  .filter((product) => product.stepId === step.id)
+                  .map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      quantities={state.quantities[product.id]}
+                      pickedVariantId={state.activeVariants[product.id]}
+                      onPickVariant={(variantId) =>
+                        dispatch({ type: 'selectVariant', productId: product.id, variantId })
+                      }
+                      onQuantityChange={(variantId, quantity) =>
+                        dispatch({
+                          type: 'setQuantity',
+                          productId: product.id,
+                          variantId,
+                          quantity,
+                        })
+                      }
+                    />
+                  ))}
+              </StepSection>
+            );
+          })}
         </div>
         <ReviewPanel
           ref={reviewRef}

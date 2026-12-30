@@ -1,22 +1,25 @@
-import type { CSSProperties, Dispatch } from 'react';
+import type { CSSProperties } from 'react';
 import { QuantityStepper } from '@/components/QuantityStepper/QuantityStepper';
 import { formatPrice } from '@/lib/format';
 import {
-  getActiveVariantId,
-  getProductQuantity,
   getQuantity,
+  getTotalQuantity,
   maxQuantity,
+  resolveVariantId,
 } from '@/state/quantities';
-import type { BundleAction } from '@/state/reducer';
-import type { BundleState } from '@/types/bundle';
+import type { VariantQuantities } from '@/types/bundle';
 import type { Product } from '@/types/catalog';
 import styles from './ProductCard.module.css';
 import { VariantSelector } from './VariantSelector';
 
 interface Props {
   product: Product;
-  state: BundleState;
-  dispatch: Dispatch<BundleAction>;
+  /** This product's counts. Undefined if it was never added. */
+  quantities?: VariantQuantities;
+  /** The color the shopper picked. Undefined until they pick one. */
+  pickedVariantId?: string;
+  onPickVariant: (variantId: string) => void;
+  onQuantityChange: (variantId: string, quantity: number) => void;
 }
 
 /**
@@ -24,13 +27,18 @@ interface Props {
  * the selected border shows if any color has been added. Badge, colors and
  * compare-at price appear only when the catalog provides them.
  */
-export function ProductCard({ product, state, dispatch }: Props) {
-  const variantId = getActiveVariantId(state, product);
+export function ProductCard({
+  product,
+  quantities,
+  pickedVariantId,
+  onPickVariant,
+  onQuantityChange,
+}: Props) {
+  const variantId = resolveVariantId(product, pickedVariantId);
   const variant = product.variants?.find((v) => v.id === variantId);
-  const quantity = getQuantity(state, product.id, variantId);
-  const isSelected = getProductQuantity(state, product) > 0;
-  const setQuantity = (next: number) =>
-    dispatch({ type: 'setQuantity', productId: product.id, variantId, quantity: next });
+  const quantity = getQuantity(quantities, variantId);
+  const isSelected = getTotalQuantity(product, quantities) > 0;
+  const setQuantity = (next: number) => onQuantityChange(variantId, next);
 
   // Passed as custom properties so container queries can still override them.
   const layout = {
@@ -66,10 +74,8 @@ export function ProductCard({ product, state, dispatch }: Props) {
             productId={product.id}
             productName={product.name}
             variants={product.variants}
-            selectedId={state.activeVariants[product.id]}
-            onSelect={(id) =>
-              dispatch({ type: 'selectVariant', productId: product.id, variantId: id })
-            }
+            selectedId={pickedVariantId}
+            onSelect={onPickVariant}
           />
         )}
         <div className={styles.footer}>

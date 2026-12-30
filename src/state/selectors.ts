@@ -4,11 +4,13 @@
  */
 import type { BundleState } from '@/types/bundle';
 import type { Catalog, Category, Product, Variant } from '@/types/catalog';
-import { DEFAULT_VARIANT, getProductQuantity, getQuantity, variantIds } from './quantities';
+import { DEFAULT_VARIANT, getQuantity, getTotalQuantity, variantIds } from './quantities';
 
 /** Number of distinct products chosen in a step; colors of one product count once. */
 export const countSelected = (catalog: Catalog, state: BundleState, stepId: string) =>
-  catalog.products.filter((p) => p.stepId === stepId && getProductQuantity(state, p) > 0).length;
+  catalog.products.filter(
+    (p) => p.stepId === stepId && getTotalQuantity(p, state.quantities[p.id]) > 0,
+  ).length;
 
 /** One row in the review panel. */
 export interface ReviewLine {
@@ -51,12 +53,13 @@ function buildLine(
 /** One line per variant with a quantity above zero. */
 export function getReviewLines(catalog: Catalog, state: BundleState): ReviewLine[] {
   return catalog.products.flatMap((product) => {
-    const chosen = variantIds(product).filter((id) => getQuantity(state, product.id, id) > 0);
+    const quantities = state.quantities[product.id];
+    const chosen = variantIds(product).filter((id) => getQuantity(quantities, id) > 0);
     return chosen.map((id) =>
       buildLine(
         product,
         product.variants?.find((v) => v.id === id),
-        getQuantity(state, product.id, id),
+        getQuantity(quantities, id),
         chosen.length > 1 || id !== variantIds(product)[0],
       ),
     );

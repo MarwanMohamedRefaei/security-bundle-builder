@@ -1,9 +1,6 @@
-import { type Dispatch, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { CaretIcon } from '@/components/Icons';
-import type { BundleAction } from '@/state/reducer';
-import type { BundleState } from '@/types/bundle';
-import type { Product, Step } from '@/types/catalog';
-import { ProductCard } from './ProductCard';
+import type { Step } from '@/types/catalog';
 import styles from './StepSection.module.css';
 
 interface Props {
@@ -11,30 +8,28 @@ interface Props {
   /** Position in the "Step X of Y" line, starting at 1. */
   number: number;
   totalSteps: number;
-  /** Undefined for the last step. */
-  nextStep?: Step;
-  products: Product[];
+  /** Where the Next button leads, e.g. "Choose your plan". */
+  nextTitle: string;
   /** Distinct products chosen in this step. */
   selectedCount: number;
   isOpen: boolean;
-  state: BundleState;
-  dispatch: Dispatch<BundleAction>;
-  /** Called from the last step, which has no next step to open. */
-  onFinish: () => void;
+  onToggle: () => void;
+  onNext: () => void;
+  /** The step's product cards. */
+  children: ReactNode;
 }
 
-/** One accordion step: a header that expands it, its product cards and a Next button. */
+/** One accordion step: a header that expands it, a grid of cards and a Next button. */
 export function StepSection({
   step,
   number,
   totalSteps,
-  nextStep,
-  products,
+  nextTitle,
   selectedCount,
   isOpen,
-  state,
-  dispatch,
-  onFinish,
+  onToggle,
+  onNext,
+  children,
 }: Props) {
   const headerRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(isOpen);
@@ -66,7 +61,7 @@ export function StepSection({
             className={styles.header}
             aria-expanded={isOpen}
             aria-controls={panelId}
-            onClick={() => dispatch({ type: 'toggleStep', stepId: step.id })}
+            onClick={onToggle}
           >
             <span className={styles.icon}>
               <img src={step.icon} alt="" />
@@ -79,19 +74,9 @@ export function StepSection({
           </button>
         </h2>
         <div id={panelId} role="region" aria-labelledby={headerId} hidden={!isOpen}>
-          <div className={styles.products}>
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} state={state} dispatch={dispatch} />
-            ))}
-          </div>
-          <button
-            type="button"
-            className={styles.next}
-            onClick={() =>
-              nextStep ? dispatch({ type: 'openStep', stepId: nextStep.id }) : onFinish()
-            }
-          >
-            Next: {nextStep?.title ?? 'Review your system'}
+          <div className={styles.products}>{children}</div>
+          <button type="button" className={styles.next} onClick={onNext}>
+            Next: {nextTitle}
           </button>
         </div>
       </div>

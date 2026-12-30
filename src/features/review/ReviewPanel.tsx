@@ -1,4 +1,4 @@
-import { type Dispatch, type Ref, useEffect, useRef, useState } from 'react';
+import { type Dispatch, type Ref, useRef, useState } from 'react';
 import { formatMoney } from '@/lib/format';
 import type { BundleAction } from '@/state/reducer';
 import { getReviewGroups, getReviewLines, getTotals } from '@/state/selectors';
@@ -36,10 +36,11 @@ export function ReviewPanel({ ref, catalog, state, dispatch, onSave }: Props) {
   const { shipping, guarantee } = catalog;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
+  const [lastSave, setLastSave] = useState<{ state: BundleState; ok: boolean } | null>(null);
 
-  // "Saved" stops being true as soon as anything changes.
-  useEffect(() => setSaveStatus('idle'), [state]);
+  // The confirmation applies only to the state that was saved, so any change clears it.
+  let saveStatus: SaveStatus = 'idle';
+  if (lastSave?.state === state) saveStatus = lastSave.ok ? 'saved' : 'failed';
 
   return (
     <section ref={ref} className={styles.panel} aria-labelledby="review-title" tabIndex={-1}>
@@ -132,7 +133,7 @@ export function ReviewPanel({ ref, catalog, state, dispatch, onSave }: Props) {
             <button
               type="button"
               className={styles.save}
-              onClick={() => setSaveStatus(onSave() ? 'saved' : 'failed')}
+              onClick={() => setLastSave({ state, ok: onSave() })}
             >
               <span aria-live="polite">{SAVE_LABEL[saveStatus]}</span>
             </button>

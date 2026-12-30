@@ -2,7 +2,7 @@
  * Rules for reading and limiting quantities, shared by the reducer, the
  * selectors, storage and the UI.
  */
-import type { BundleState } from '@/types/bundle';
+import type { VariantQuantities } from '@/types/bundle';
 import type { Product } from '@/types/catalog';
 
 /** Variant key for products that have no color options. */
@@ -24,14 +24,14 @@ export function clampQuantity(product: Product, quantity: number) {
   return Math.min(maxQuantity(product), Math.max(min, Math.trunc(quantity)));
 }
 
-/** The count for one variant; 0 if it was never added. */
-export const getQuantity = (state: BundleState, productId: string, variantId: string) =>
-  state.quantities[productId]?.[variantId] ?? 0;
+/** The variant a card's stepper edits: the picked color, or the first one until a pick is made. */
+export const resolveVariantId = (product: Product, pickedId?: string) =>
+  pickedId ?? variantIds(product)[0] ?? DEFAULT_VARIANT;
 
-/** The variant the card's stepper is bound to. */
-export const getActiveVariantId = (state: BundleState, product: Product) =>
-  state.activeVariants[product.id] ?? variantIds(product)[0] ?? DEFAULT_VARIANT;
+/** The count for one variant; 0 if it was never added. */
+export const getQuantity = (quantities: VariantQuantities | undefined, variantId: string) =>
+  quantities?.[variantId] ?? 0;
 
 /** The count across every color of a product. */
-export const getProductQuantity = (state: BundleState, product: Product) =>
-  variantIds(product).reduce((sum, id) => sum + getQuantity(state, product.id, id), 0);
+export const getTotalQuantity = (product: Product, quantities: VariantQuantities | undefined) =>
+  variantIds(product).reduce((sum, id) => sum + getQuantity(quantities, id), 0);
