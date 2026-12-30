@@ -42,7 +42,7 @@ src/
   assets/fonts/      Bundled font and its license
 ```
 
-`features` may import from `components`, `state`, `lib` and `types`, but not from each other. `@/` is an alias for `src/`.
+`features` may import from `components`, `state`, `lib` and `types`, but not from each other. `@/` is an alias for `src/`. Each component has its own folder, holding the component and its styles.
 
 Everything on the page is rendered from `src/data/catalog.json`; its fields are documented in `src/types/catalog.ts`. Only quantities, chosen colors and the open step are stored, so the cards and the review panel cannot drift apart. Saved data is versioned and checked against the catalog, so stale or corrupt data cannot break the page.
 

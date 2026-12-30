@@ -24,11 +24,11 @@ export default defineConfig([
   {
     // Features stay independent; shared code belongs in components, state or lib.
     files: ['src/features/builder/**'],
-    rules: { 'no-restricted-imports': ['error', { patterns: ['@/features/review/*'] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: ['@/features/review/**'] }] },
   },
   {
     files: ['src/features/review/**'],
-    rules: { 'no-restricted-imports': ['error', { patterns: ['@/features/builder/*'] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: ['@/features/builder/**'] }] },
   },
   // Last, so formatting is left to Prettier.
   prettier,

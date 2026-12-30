@@ -1,7 +1,7 @@
 import { QuantityStepper } from '@/components/QuantityStepper/QuantityStepper';
 import { maxQuantity } from '@/state/quantities';
 import type { ReviewLine } from '@/state/selectors';
-import { LinePrice } from './LinePrice';
+import { LinePrice } from '../LinePrice/LinePrice';
 import styles from './ReviewLineItem.module.css';
 
 interface Props {

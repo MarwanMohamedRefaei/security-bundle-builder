@@ -5,7 +5,7 @@ import { getQuantity, getTotalQuantity, maxQuantity, resolveVariantId } from '@/
 import type { VariantQuantities } from '@/types/bundle';
 import type { Product } from '@/types/catalog';
 import styles from './ProductCard.module.css';
-import { VariantSelector } from './VariantSelector';
+import { VariantSelector } from '../VariantSelector/VariantSelector';
 
 interface Props {
   product: Product;

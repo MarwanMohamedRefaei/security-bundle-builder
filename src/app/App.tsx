@@ -1,7 +1,7 @@
 import { useMemo, useReducer, useRef } from 'react';
-import { ProductCard } from '@/features/builder/ProductCard';
-import { StepSection } from '@/features/builder/StepSection';
-import { ReviewPanel } from '@/features/review/ReviewPanel';
+import { ProductCard } from '@/features/builder/ProductCard/ProductCard';
+import { StepSection } from '@/features/builder/StepSection/StepSection';
+import { ReviewPanel } from '@/features/review/ReviewPanel/ReviewPanel';
 import { createBundleReducer } from '@/state/reducer';
 import { countSelected } from '@/state/selectors';
 import { loadSystem, saveSystem } from '@/state/storage';

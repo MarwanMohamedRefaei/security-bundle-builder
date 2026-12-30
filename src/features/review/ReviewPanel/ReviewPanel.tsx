@@ -4,9 +4,9 @@ import type { BundleAction } from '@/state/reducer';
 import { getReviewGroups, getReviewLines, getTotals } from '@/state/selectors';
 import type { BundleState } from '@/types/bundle';
 import type { Catalog } from '@/types/catalog';
-import { CheckoutDialog } from './CheckoutDialog';
-import { LinePrice } from './LinePrice';
-import { ReviewLineItem } from './ReviewLineItem';
+import { CheckoutDialog } from '../CheckoutDialog/CheckoutDialog';
+import { LinePrice } from '../LinePrice/LinePrice';
+import { ReviewLineItem } from '../ReviewLineItem/ReviewLineItem';
 import styles from './ReviewPanel.module.css';
 
 interface Props {
